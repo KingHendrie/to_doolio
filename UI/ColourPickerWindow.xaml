@@ -1,0 +1,166 @@
+<Window x:Class="ToDoolio.UI.ColourPickerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Pick Colour" Width="360"
+        SizeToContent="Height" MaxHeight="600"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#1E1E2E" Foreground="#CDD6F4">
+    <StackPanel Margin="20">
+
+        <!-- Preview swatch -->
+        <Border x:Name="Swatch" Height="48" CornerRadius="6" Margin="0,0,0,16"
+                Background="#89B4FA"/>
+
+        <!-- Hue slider -->
+        <TextBlock Text="Hue" Foreground="#A6ADC8" FontSize="11" Margin="0,0,0,4"/>
+        <Slider x:Name="HueSlider" Minimum="0" Maximum="360" Value="210"
+                TickFrequency="1" IsSnapToTickEnabled="True"
+                ValueChanged="HSL_Changed" Margin="0,0,0,2">
+            <Slider.Template>
+                <ControlTemplate TargetType="Slider">
+                    <Grid>
+                        <Border Height="14" CornerRadius="7" Margin="7,0">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                                    <GradientStop Color="#FF0000" Offset="0"/>
+                                    <GradientStop Color="#FFFF00" Offset="0.167"/>
+                                    <GradientStop Color="#00FF00" Offset="0.333"/>
+                                    <GradientStop Color="#00FFFF" Offset="0.5"/>
+                                    <GradientStop Color="#0000FF" Offset="0.667"/>
+                                    <GradientStop Color="#FF00FF" Offset="0.833"/>
+                                    <GradientStop Color="#FF0000" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                        </Border>
+                        <Track x:Name="PART_Track">
+                            <Track.Thumb>
+                                <Thumb>
+                                    <Thumb.Template>
+                                        <ControlTemplate TargetType="Thumb">
+                                            <Border Width="14" Height="22" CornerRadius="3"
+                                                    Background="#CDD6F4" BorderBrush="#1E1E2E" BorderThickness="1"/>
+                                        </ControlTemplate>
+                                    </Thumb.Template>
+                                </Thumb>
+                            </Track.Thumb>
+                        </Track>
+                    </Grid>
+                </ControlTemplate>
+            </Slider.Template>
+        </Slider>
+
+        <!-- Saturation slider -->
+        <TextBlock Text="Saturation" Foreground="#A6ADC8" FontSize="11" Margin="0,10,0,4"/>
+        <Slider x:Name="SatSlider" Minimum="0" Maximum="100" Value="76"
+                ValueChanged="HSL_Changed" Margin="0,0,0,2">
+            <Slider.Template>
+                <ControlTemplate TargetType="Slider">
+                    <Grid>
+                        <Border x:Name="SatTrack" Height="14" CornerRadius="7" Margin="7,0"
+                                Background="#313244"/>
+                        <Track x:Name="PART_Track">
+                            <Track.Thumb>
+                                <Thumb>
+                                    <Thumb.Template>
+                                        <ControlTemplate TargetType="Thumb">
+                                            <Border Width="14" Height="22" CornerRadius="3"
+                                                    Background="#CDD6F4" BorderBrush="#1E1E2E" BorderThickness="1"/>
+                                        </ControlTemplate>
+                                    </Thumb.Template>
+                                </Thumb>
+                            </Track.Thumb>
+                        </Track>
+                    </Grid>
+                </ControlTemplate>
+            </Slider.Template>
+        </Slider>
+
+        <!-- Lightness slider -->
+        <TextBlock Text="Lightness" Foreground="#A6ADC8" FontSize="11" Margin="0,10,0,4"/>
+        <Slider x:Name="LitSlider" Minimum="0" Maximum="100" Value="76"
+                ValueChanged="HSL_Changed" Margin="0,0,0,16">
+            <Slider.Template>
+                <ControlTemplate TargetType="Slider">
+                    <Grid>
+                        <Border Height="14" CornerRadius="7" Margin="7,0">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                                    <GradientStop Color="#000000" Offset="0"/>
+                                    <GradientStop Color="#FFFFFF" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                        </Border>
+                        <Track x:Name="PART_Track">
+                            <Track.Thumb>
+                                <Thumb>
+                                    <Thumb.Template>
+                                        <ControlTemplate TargetType="Thumb">
+                                            <Border Width="14" Height="22" CornerRadius="3"
+                                                    Background="#CDD6F4" BorderBrush="#1E1E2E" BorderThickness="1"/>
+                                        </ControlTemplate>
+                                    </Thumb.Template>
+                                </Thumb>
+                            </Track.Thumb>
+                        </Track>
+                    </Grid>
+                </ControlTemplate>
+            </Slider.Template>
+        </Slider>
+
+        <!-- Preset palette -->
+        <TextBlock Text="Presets" Foreground="#A6ADC8" FontSize="11" Margin="0,0,0,8"/>
+        <WrapPanel x:Name="PresetPanel" Margin="0,0,0,16"/>
+
+        <!-- Hex entry -->
+        <Grid Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="Hex" Foreground="#A6ADC8" FontSize="12"
+                       VerticalAlignment="Center" Margin="0,0,10,0"/>
+            <TextBox Grid.Column="1" x:Name="HexBox"
+                     Background="#313244" Foreground="#CDD6F4" BorderBrush="#45475A"
+                     Padding="6,4" FontSize="13" FontFamily="Consolas"
+                     TextChanged="HexBox_TextChanged"/>
+        </Grid>
+
+        <!-- Buttons -->
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Cancel" Click="Cancel_Click"
+                    Background="#45475A" Foreground="#CDD6F4" BorderThickness="0"
+                    Padding="14,6" Margin="0,0,8,0" Cursor="Hand">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="4" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#585B70"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+            <Button Content="OK" Click="OK_Click"
+                    Background="#89B4FA" Foreground="#1E1E2E" BorderThickness="0"
+                    Padding="14,6" FontWeight="SemiBold" Cursor="Hand">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="4" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#B4BEFE"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+        </StackPanel>
+
+    </StackPanel>
+</Window>

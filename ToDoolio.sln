@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.4.11626.88 stable
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ToDoolio", "ToDoolio.csproj", "{02629218-80AC-AAB7-BF13-392E1420D8DC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{02629218-80AC-AAB7-BF13-392E1420D8DC}.Debug|x64.ActiveCfg = Debug|x64
+		{02629218-80AC-AAB7-BF13-392E1420D8DC}.Debug|x64.Build.0 = Debug|x64
+		{02629218-80AC-AAB7-BF13-392E1420D8DC}.Release|x64.ActiveCfg = Release|x64
+		{02629218-80AC-AAB7-BF13-392E1420D8DC}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {F74AE94C-1972-40A9-B003-367C43DEAE1C}
+	EndGlobalSection
+EndGlobal

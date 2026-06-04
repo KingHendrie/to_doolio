@@ -1,0 +1,67 @@
+<Window x:Class="ToDoolio.UI.HistoryWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Task History" Height="560" Width="720"
+        WindowStartupLocation="CenterOwner"
+        Background="#1E1E2E" Foreground="#CDD6F4">
+    <Grid Margin="16">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="180"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Date list -->
+        <Border Grid.Column="0" Background="#181825" CornerRadius="6" Padding="8" Margin="0,0,12,0">
+            <StackPanel>
+                <TextBlock Text="Dates" FontWeight="Bold" Foreground="#89B4FA" Margin="0,0,0,8"/>
+                <ListBox x:Name="DateList" Background="Transparent" BorderThickness="0"
+                         SelectionChanged="DateList_SelectionChanged">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding}" Foreground="#CDD6F4" Padding="4,3"/>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </StackPanel>
+        </Border>
+
+        <!-- Task detail -->
+        <Border Grid.Column="1" Background="#181825" CornerRadius="6" Padding="12">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ItemsControl x:Name="TaskDetail">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="#1E1E2E" CornerRadius="6" Padding="12,10" Margin="0,4">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="✓ " Foreground="#A6E3A1"
+                                                   Visibility="{Binding IsCompleted, Converter={StaticResource BoolVisConverter}}"/>
+                                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold"
+                                                   FontSize="14" Foreground="#CDD6F4"/>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding Description}" Foreground="#A6ADC8"
+                                               FontSize="12" TextWrapping="Wrap" Margin="0,2,0,0"
+                                               Visibility="{Binding Description, Converter={StaticResource StringVisConverter}}"/>
+                                    <ItemsControl ItemsSource="{Binding Feedback}" Margin="0,6,0,0">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border Background="#313244" CornerRadius="4" Padding="8,4" Margin="0,2">
+                                                    <StackPanel>
+                                                        <TextBlock Text="{Binding Text}" Foreground="#BAC2DE"
+                                                                   FontSize="12" TextWrapping="Wrap"/>
+                                                        <TextBlock Text="{Binding CreatedAt, StringFormat='HH:mm dd MMM'}"
+                                                                   Foreground="#585B70" FontSize="10"/>
+                                                    </StackPanel>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Window>

@@ -1,0 +1,9 @@
+global using MessageBox = System.Windows.MessageBox;
+global using MessageBoxButton = System.Windows.MessageBoxButton;
+global using MessageBoxImage = System.Windows.MessageBoxImage;
+global using MessageBoxResult = System.Windows.MessageBoxResult;
+global using WpfColor = System.Windows.Media.Color;
+global using WpfColorConverter = System.Windows.Media.ColorConverter;
+global using WpfOrientation = System.Windows.Controls.Orientation;
+global using WpfHorizontalAlignment = System.Windows.HorizontalAlignment;
+global using WpfVerticalAlignment = System.Windows.VerticalAlignment;
