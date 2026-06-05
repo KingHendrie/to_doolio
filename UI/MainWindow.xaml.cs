@@ -207,6 +207,12 @@ namespace ToDoolio.UI
             }
         }
 
+        private void Profile_Click(object sender, RoutedEventArgs e)
+        {
+            var dlg = new ProfileWindow(_configService) { Owner = this };
+            dlg.ShowDialog();
+        }
+
         private void OpenConfig_Click(object sender, RoutedEventArgs e)
         {
             Process.Start(new ProcessStartInfo(_configService.ConfigPath) { UseShellExecute = true });

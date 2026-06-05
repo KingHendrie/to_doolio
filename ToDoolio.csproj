@@ -10,4 +10,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Platforms>x64</Platforms>
   </PropertyGroup>
+  <ItemGroup>
+    <Folder Include="UI\Themes\" />
+  </ItemGroup>
 </Project>

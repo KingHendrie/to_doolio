@@ -148,8 +148,8 @@
 
                 <Button Content="Plan Next Day" Style="{StaticResource SecondaryBtn}"
                         Margin="0,2" Click="PlanNextDay_Click"/>
-                <Button Content="Open Config" Style="{StaticResource SecondaryBtn}"
-                        Margin="0,2" Click="OpenConfig_Click"/>
+                <Button Content="Profile" Style="{StaticResource SecondaryBtn}"
+                        Margin="0,2" Click="Profile_Click"/>
             </StackPanel>
         </Border>
 

@@ -70,6 +70,19 @@ namespace ToDoolio.Services
             LogService.Initialise(logDir, Current.LogLevel);
         }
 
+        public void Save()
+        {
+            try
+            {
+                File.WriteAllText(ConfigPath, JsonSerializer.Serialize(Current, new JsonSerializerOptions { WriteIndented = true }));
+                LogService.Instance.Info("Config saved");
+            }
+            catch (Exception ex)
+            {
+                LogService.Instance.Error("Failed to save config", ex);
+            }
+        }
+
         private void StartWatching()
         {
             var dir = Path.GetDirectoryName(ConfigPath)!;

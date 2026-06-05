@@ -22,5 +22,8 @@ namespace ToDoolio.Models
 
         // Time-tracking rounding interval in minutes (e.g. 15 rounds 16 min → 30 min)
         public int TimeRoundingIntervalMinutes { get; set; } = 15;
+
+        // Theme: Dark or Light
+        public string Theme { get; set; } = "Dark";
     }
 }

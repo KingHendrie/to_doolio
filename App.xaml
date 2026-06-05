@@ -8,12 +8,30 @@
         <ui:BoolVisibilityConverter x:Key="BoolVisConverter"/>
         <ui:CountVisibilityConverter x:Key="CountVisConverter"/>
 
+        <!-- Default Dark Theme Colors (will be updated by ThemeService) -->
+        <Color x:Key="BackgroundColor">#1E1E2E</Color>
+        <Color x:Key="SidebarColor">#181825</Color>
+        <Color x:Key="ForegroundColor">#CDD6F4</Color>
+        <Color x:Key="BorderColor">#45475A</Color>
+        <Color x:Key="SelectionColor">#313244</Color>
+        <Color x:Key="HoverColor">#2A2A3D</Color>
+        <Color x:Key="TextSecondaryColor">#A6ADC8</Color>
+        <Color x:Key="TextTertiaryColor">#585B70</Color>
+        <Color x:Key="PrimaryColor">#89B4FA</Color>
+        <Color x:Key="PrimaryHoverColor">#B4BEFE</Color>
+        <Color x:Key="DangerColor">#F38BA8</Color>
+        <Color x:Key="SuccessColor">#A6E3A1</Color>
+        <Color x:Key="WarningColor">#F9E2AF</Color>
+
+        <!-- Brushes are created in code-behind to ensure they're mutable for runtime theme updates -->
+        <!-- They are initialized in App.xaml.cs InitializeBrushes() method -->
+
         <!-- ═══════════════════════════════════════════════════════════════
-             DARK COMBOBOX
+             COMBOBOX STYLES
         ════════════════════════════════════════════════════════════════ -->
         <ControlTemplate x:Key="DarkComboToggle" TargetType="ToggleButton">
             <Border Background="{TemplateBinding Background}"
-                    BorderBrush="#45475A" BorderThickness="1" CornerRadius="4">
+                    BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition/>
@@ -25,7 +43,7 @@
                                       HorizontalAlignment="Left"/>
                     <Path Grid.Column="1"
                           Data="M 0 0 L 5 5 L 10 0 Z"
-                          Fill="#A6ADC8"
+                          Fill="{StaticResource TextSecondaryBrush}"
                           Width="10" Height="5"
                           HorizontalAlignment="Center"
                           VerticalAlignment="Center"/>
@@ -33,18 +51,18 @@
             </Border>
             <ControlTemplate.Triggers>
                 <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="Background" Value="#3D3F55"/>
+                    <Setter Property="Background" Value="{StaticResource HoverBrush}"/>
                 </Trigger>
                 <Trigger Property="IsChecked" Value="True">
-                    <Setter Property="Background" Value="#3D3F55"/>
+                    <Setter Property="Background" Value="{StaticResource HoverBrush}"/>
                 </Trigger>
             </ControlTemplate.Triggers>
         </ControlTemplate>
 
         <Style TargetType="ComboBox">
-            <Setter Property="Background" Value="#313244"/>
-            <Setter Property="Foreground" Value="#CDD6F4"/>
-            <Setter Property="BorderBrush" Value="#45475A"/>
+            <Setter Property="Background" Value="{StaticResource SelectionBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource ForegroundBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Padding" Value="6,4"/>
             <Setter Property="FontSize" Value="13"/>
@@ -59,7 +77,6 @@
                                           IsChecked="{Binding IsDropDownOpen, Mode=TwoWay,
                                               RelativeSource={RelativeSource TemplatedParent}}"
                                           Focusable="False"/>
-                            <!-- Selected item text -->
                             <ContentPresenter x:Name="ContentSite"
                                               IsHitTestVisible="False"
                                               Content="{TemplateBinding SelectionBoxItem}"
@@ -76,8 +93,8 @@
                                    PopupAnimation="Slide">
                                 <Grid MinWidth="{TemplateBinding ActualWidth}"
                                       MaxHeight="{TemplateBinding MaxDropDownHeight}">
-                                    <Border Background="#313244"
-                                            BorderBrush="#45475A" BorderThickness="1"
+                                    <Border Background="{StaticResource SelectionBrush}"
+                                            BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
                                             CornerRadius="4">
                                         <ScrollViewer SnapsToDevicePixels="True">
                                             <StackPanel IsItemsHost="True"
@@ -94,7 +111,7 @@
                 <Setter.Value>
                     <Style TargetType="ComboBoxItem">
                         <Setter Property="Background" Value="Transparent"/>
-                        <Setter Property="Foreground" Value="#CDD6F4"/>
+                        <Setter Property="Foreground" Value="{StaticResource ForegroundBrush}"/>
                         <Setter Property="Padding" Value="8,5"/>
                         <Setter Property="Template">
                             <Setter.Value>
@@ -105,10 +122,10 @@
                                     </Border>
                                     <ControlTemplate.Triggers>
                                         <Trigger Property="IsHighlighted" Value="True">
-                                            <Setter Property="Background" Value="#45475A"/>
+                                            <Setter Property="Background" Value="{StaticResource HoverBrush}"/>
                                         </Trigger>
                                         <Trigger Property="IsSelected" Value="True">
-                                            <Setter Property="Background" Value="#585B70"/>
+                                            <Setter Property="Background" Value="{StaticResource BorderBrush}"/>
                                         </Trigger>
                                     </ControlTemplate.Triggers>
                                 </ControlTemplate>
@@ -120,13 +137,12 @@
         </Style>
 
         <!-- ═══════════════════════════════════════════════════════════════
-             DARK DATEPICKER
+             DATEPICKER STYLES
         ════════════════════════════════════════════════════════════════ -->
 
-        <!-- CalendarButton (month/year header buttons) -->
         <Style TargetType="CalendarButton">
             <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="Foreground" Value="#CDD6F4"/>
+            <Setter Property="Foreground" Value="{StaticResource ForegroundBrush}"/>
             <Setter Property="FontSize" Value="12"/>
             <Setter Property="Template">
                 <Setter.Value>
@@ -136,10 +152,10 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Background" Value="#45475A"/>
+                                <Setter Property="Background" Value="{StaticResource HoverBrush}"/>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter Property="Background" Value="#585B70"/>
+                                <Setter Property="Background" Value="{StaticResource BorderBrush}"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -147,10 +163,9 @@
             </Setter>
         </Style>
 
-        <!-- CalendarDayButton (day cells) -->
         <Style TargetType="CalendarDayButton">
             <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="Foreground" Value="#CDD6F4"/>
+            <Setter Property="Foreground" Value="{StaticResource ForegroundBrush}"/>
             <Setter Property="FontSize" Value="12"/>
             <Setter Property="Width" Value="30"/>
             <Setter Property="Height" Value="25"/>
@@ -162,18 +177,18 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Background" Value="#45475A"/>
+                                <Setter Property="Background" Value="{StaticResource HoverBrush}"/>
                             </Trigger>
                             <Trigger Property="IsSelected" Value="True">
-                                <Setter Property="Background" Value="#89B4FA"/>
-                                <Setter Property="Foreground" Value="#1E1E2E"/>
+                                <Setter Property="Background" Value="{StaticResource PrimaryBrush}"/>
+                                <Setter Property="Foreground" Value="{StaticResource SidebarBrush}"/>
                             </Trigger>
                             <Trigger Property="IsToday" Value="True">
                                 <Setter Property="FontWeight" Value="Bold"/>
-                                <Setter Property="Foreground" Value="#A6E3A1"/>
+                                <Setter Property="Foreground" Value="{StaticResource SuccessBrush}"/>
                             </Trigger>
                             <Trigger Property="IsInactive" Value="True">
-                                <Setter Property="Foreground" Value="#45475A"/>
+                                <Setter Property="Foreground" Value="{StaticResource BorderBrush}"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -181,18 +196,17 @@
             </Setter>
         </Style>
 
-        <!-- Calendar -->
         <Style TargetType="Calendar">
-            <Setter Property="Background" Value="#313244"/>
-            <Setter Property="BorderBrush" Value="#45475A"/>
-            <Setter Property="Foreground" Value="#CDD6F4"/>
+            <Setter Property="Background" Value="{StaticResource SelectionBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource ForegroundBrush}"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Calendar">
-                        <Border Background="#313244" BorderBrush="#45475A"
+                        <Border Background="{StaticResource SelectionBrush}" BorderBrush="{StaticResource BorderBrush}"
                                 BorderThickness="1" CornerRadius="6" Padding="8">
                             <CalendarItem x:Name="PART_CalendarItem"
-                                          Background="#313244"
+                                          Background="{StaticResource SelectionBrush}"
                                           BorderBrush="Transparent"/>
                         </Border>
                     </ControlTemplate>
@@ -200,13 +214,11 @@
             </Setter>
         </Style>
 
-        <!-- CalendarItem (the inner nav + day grid) -->
         <Style TargetType="CalendarItem">
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="CalendarItem">
                         <StackPanel>
-                            <!-- Month/Year navigation row -->
                             <Grid Margin="0,0,0,4">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto"/>
@@ -216,7 +228,7 @@
                                 <Button x:Name="PART_PreviousButton"
                                         Grid.Column="0"
                                         Content="◀"
-                                        Foreground="#A6ADC8" Background="Transparent"
+                                        Foreground="{StaticResource TextSecondaryBrush}" Background="Transparent"
                                         BorderThickness="0" Cursor="Hand"
                                         Padding="6,2" FontSize="11">
                                     <Button.Template>
@@ -226,7 +238,7 @@
                                             </Border>
                                             <ControlTemplate.Triggers>
                                                 <Trigger Property="IsMouseOver" Value="True">
-                                                    <Setter Property="Background" Value="#45475A"/>
+                                                    <Setter Property="Background" Value="{StaticResource HoverBrush}"/>
                                                 </Trigger>
                                             </ControlTemplate.Triggers>
                                         </ControlTemplate>
@@ -234,7 +246,7 @@
                                 </Button>
                                 <Button x:Name="PART_HeaderButton"
                                         Grid.Column="1"
-                                        Foreground="#CDD6F4" Background="Transparent"
+                                        Foreground="{StaticResource ForegroundBrush}" Background="Transparent"
                                         BorderThickness="0" Cursor="Hand"
                                         FontWeight="SemiBold" FontSize="13">
                                     <Button.Template>
@@ -244,7 +256,7 @@
                                             </Border>
                                             <ControlTemplate.Triggers>
                                                 <Trigger Property="IsMouseOver" Value="True">
-                                                    <Setter Property="Background" Value="#45475A"/>
+                                                    <Setter Property="Background" Value="{StaticResource HoverBrush}"/>
                                                 </Trigger>
                                             </ControlTemplate.Triggers>
                                         </ControlTemplate>
@@ -253,7 +265,7 @@
                                 <Button x:Name="PART_NextButton"
                                         Grid.Column="2"
                                         Content="▶"
-                                        Foreground="#A6ADC8" Background="Transparent"
+                                        Foreground="{StaticResource TextSecondaryBrush}" Background="Transparent"
                                         BorderThickness="0" Cursor="Hand"
                                         Padding="6,2" FontSize="11">
                                     <Button.Template>
@@ -263,18 +275,14 @@
                                             </Border>
                                             <ControlTemplate.Triggers>
                                                 <Trigger Property="IsMouseOver" Value="True">
-                                                    <Setter Property="Background" Value="#45475A"/>
+                                                    <Setter Property="Background" Value="{StaticResource HoverBrush}"/>
                                                 </Trigger>
                                             </ControlTemplate.Triggers>
                                         </ControlTemplate>
                                     </Button.Template>
                                 </Button>
                             </Grid>
-                            <!-- Day-of-week headers -->
-                            <Grid x:Name="PART_DayTitleTemplate" Margin="0,0,0,2">
-                                <!-- Populated automatically by the framework -->
-                            </Grid>
-                            <!-- Day grid -->
+                            <Grid x:Name="PART_DayTitleTemplate" Margin="0,0,0,2"/>
                             <Grid x:Name="PART_MonthView" Margin="0,2,0,0"/>
                             <Grid x:Name="PART_YearView" Visibility="Hidden"/>
                         </StackPanel>
@@ -283,12 +291,11 @@
             </Setter>
         </Style>
 
-        <!-- DatePickerTextBox -->
         <Style TargetType="DatePickerTextBox">
-            <Setter Property="Background" Value="#313244"/>
-            <Setter Property="Foreground" Value="#CDD6F4"/>
-            <Setter Property="CaretBrush" Value="#CDD6F4"/>
-            <Setter Property="SelectionBrush" Value="#89B4FA"/>
+            <Setter Property="Background" Value="{StaticResource SelectionBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource ForegroundBrush}"/>
+            <Setter Property="CaretBrush" Value="{StaticResource ForegroundBrush}"/>
+            <Setter Property="SelectionBrush" Value="{StaticResource PrimaryBrush}"/>
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Padding" Value="6,4"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
@@ -296,19 +303,17 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="DatePickerTextBox">
                         <Border Background="{TemplateBinding Background}">
-                            <ScrollViewer x:Name="PART_ContentHost"
-                                          VerticalAlignment="Center"/>
+                            <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center"/>
                         </Border>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
         </Style>
 
-        <!-- DatePicker -->
         <Style TargetType="DatePicker">
-            <Setter Property="Background" Value="#313244"/>
-            <Setter Property="Foreground" Value="#CDD6F4"/>
-            <Setter Property="BorderBrush" Value="#45475A"/>
+            <Setter Property="Background" Value="{StaticResource SelectionBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource ForegroundBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Height" Value="30"/>
             <Setter Property="FontSize" Value="13"/>
@@ -326,7 +331,7 @@
                                 </Grid.ColumnDefinitions>
                                 <DatePickerTextBox x:Name="PART_TextBox"
                                                    Grid.Column="0"
-                                                   Foreground="#CDD6F4"
+                                                   Foreground="{StaticResource ForegroundBrush}"
                                                    Background="Transparent"/>
                                 <Button x:Name="PART_Button"
                                         Grid.Column="1"
@@ -336,19 +341,16 @@
                                         Focusable="False">
                                     <Button.Template>
                                         <ControlTemplate TargetType="Button">
-                                            <Border Background="{TemplateBinding Background}"
-                                                    CornerRadius="0,4,4,0">
-                                                <Path Data="M 2 0 L 2 1 M 6 0 L 6 1 M 10 0 L 10 1
-                                                            M 0 3 L 12 3 M 0 5 L 12 5 M 0 7 L 12 7
-                                                            M 0 9 L 12 9"
-                                                      Stroke="#A6ADC8" StrokeThickness="1.2"
+                                            <Border Background="{TemplateBinding Background}" CornerRadius="0,4,4,0">
+                                                <Path Data="M 2 0 L 2 1 M 6 0 L 6 1 M 10 0 L 10 1 M 0 3 L 12 3 M 0 5 L 12 5 M 0 7 L 12 7 M 0 9 L 12 9"
+                                                      Stroke="{StaticResource TextSecondaryBrush}" StrokeThickness="1.2"
                                                       Width="12" Height="10"
                                                       HorizontalAlignment="Center"
                                                       VerticalAlignment="Center"/>
                                             </Border>
                                             <ControlTemplate.Triggers>
                                                 <Trigger Property="IsMouseOver" Value="True">
-                                                    <Setter Property="Background" Value="#45475A"/>
+                                                    <Setter Property="Background" Value="{StaticResource HoverBrush}"/>
                                                 </Trigger>
                                             </ControlTemplate.Triggers>
                                         </ControlTemplate>
@@ -358,8 +360,8 @@
                                        AllowsTransparency="True"
                                        Placement="Bottom"
                                        StaysOpen="False">
-                                    <Border Background="#313244"
-                                            BorderBrush="#45475A"
+                                    <Border Background="{StaticResource SelectionBrush}"
+                                            BorderBrush="{StaticResource BorderBrush}"
                                             BorderThickness="1"
                                             CornerRadius="6"
                                             Padding="4">
